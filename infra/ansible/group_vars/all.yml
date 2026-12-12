@@ -1,0 +1,30 @@
+---
+# Application
+app_name: "my-app"
+app_port: 3000
+app_env: production
+app_repo: "https://github.com/your-org/my-app.git"
+app_version: main
+
+# Database
+db_type: "postgres"
+db_port: 5432
+db_name: "my-app"
+db_user: "syntara"
+
+# Docker
+docker_compose_version: "2.24"
+
+# Security
+ufw_allowed_ports:
+  - 22
+  - 80
+  - 443
+  - "{{app_port\}}"
+
+fail2ban_enabled: true
+auto_updates_enabled: true
+
+# Monitoring
+node_exporter_enabled: true
+promtail_enabled: false

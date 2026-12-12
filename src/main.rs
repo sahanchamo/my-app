@@ -1,0 +1,8 @@
+use my_app::bootstrap;
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let app = bootstrap::app::create_app().await?;
+    app.serve().await?;
+    Ok(())
+}
