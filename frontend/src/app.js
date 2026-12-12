@@ -1,0 +1,42 @@
+import { api } from './utils/api.js';
+
+export function initApp() {
+    const app = document.getElementById('app');
+    if (!app) return;
+
+    app.innerHTML = `
+        <div class="starter">
+            <div class="starter-logo">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <rect width="48" height="48" rx="12" fill="#6C63FF"/>
+                    <path d="M14 28L24 16L34 28" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M18 34L24 26L30 34" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h1 class="starter-title">my-app</h1>
+            <p class="starter-desc">Powered by Syntara Framework</p>
+            <div class="starter-status" id="health-status"></div>
+            <div class="starter-hint">
+                <code>syntara generate navbar</code>
+                <code>syntara generate sidebar</code>
+                <code>syntara generate header</code>
+                <code>syntara generate footer</code>
+                <code>syntara generate signin</code>
+                <code>syntara generate signup</code>
+            </div>
+        </div>
+    `;
+
+    checkHealth();
+}
+
+async function checkHealth() {
+    const el = document.getElementById('health-status');
+    if (!el) return;
+    try {
+        const data = await api.get('/health');
+        el.innerHTML = '<span class="status-ok">Backend connected</span>';
+    } catch (e) {
+        el.innerHTML = '<span class="status-err">Backend unavailable</span>';
+    }
+}

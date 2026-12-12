@@ -1,0 +1,69 @@
+[app]
+name = "my-app"
+version = "0.1.0"
+env = "development"
+
+[server]
+host = "127.0.0.1"
+port = 3000
+workers = 0  # 0 = auto (number of CPU cores)
+
+[database]
+type = "postgres"
+driver = "postgres"
+host = "127.0.0.1"
+port = 5432
+pool_size = 10
+timeout = 30
+
+[crypto]
+mode = "pqc-mlkem1024-mldsa87"
+kem = "ml-kem-1024"
+sign = "ml-dsa-87"
+cipher = "aes-256-gcm"
+key_rotation_days = 90
+
+[auth]
+jwt_secret_env = "JWT_SECRET"
+jwt_expiry = 3600
+jwt_refresh_expiry = 604800
+password_hasher = "argon2"
+
+[security]
+csrf_enabled = true
+csrf_secret_env = "CSRF_SECRET"
+csrf_token_expiry = 3600
+session_secret_env = "SESSION_SECRET"
+
+[cors]
+allowed_origins = ["*"]
+allowed_methods = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
+allowed_headers = ["Content-Type", "Authorization"]
+max_age = 86400
+
+[rate_limit]
+requests_per_minute = 60
+burst = 10
+
+[logging]
+level = "info"
+format = "json"
+file = "logs/app.log"
+
+[mail]
+driver = "smtp"
+host = "localhost"
+port = 587
+
+[session]
+driver = "cookie"
+lifetime = 120
+secure = true
+http_only = true
+same_site = "lax"
+
+
+[frontend]
+css_framework = "tailwind"
+
+[plugins]

@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #6C63FF;
+    --color-bg: #0F0F1A;
+    --color-bg-card: #1A1A2E;
+    --color-text: #E4E4E7;
+    --color-text-muted: #A1A1AA;
+    --color-border: #27273A;
+}
+
+/* ── Base Reset ── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0F0F1A;
+    color: #E4E4E7;
+}
+
+/* ── Starter Page ── */
+.starter {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.starter-logo { margin-bottom: 1.5rem; }
+.starter-title { font-size: 2rem; font-weight: 700; margin: 0; }
+.starter-desc { color: #A1A1AA; margin: 0.5rem 0 1.5rem; }
+
+.starter-status { margin-bottom: 2rem; }
+.status-ok { color: #22C55E; font-size: 0.875rem; }
+.status-err { color: #EF4444; font-size: 0.875rem; }
+
+.starter-hint {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    max-width: 600px;
+}
+.starter-hint code {
+    background: #1A1A2E;
+    border: 1px solid #27273A;
+    border-radius: 6px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    color: #A1A1AA;
+}

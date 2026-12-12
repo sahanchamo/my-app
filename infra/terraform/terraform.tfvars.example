@@ -1,0 +1,11 @@
+project_name    = "my-app"
+environment     = "production"
+aws_region      = "us-east-1"
+db_instance_class = "db.t3.micro"
+db_name           = "my-app"
+db_username       = "syntara"
+app_port      = 3000
+desired_count = 2
+cpu           = 256
+memory        = 512
+# app_key = "your-app-key-here"
